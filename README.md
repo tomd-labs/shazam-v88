@@ -1,5 +1,7 @@
 # SHAZAM V88
 
+[SHAZAM V88 research overview — TOMD Labs](https://tomdlabs.com/research/shazam-v88/)
+
 ![SHAZAM V88 — Research without a finish line](docs/assets/shazam-v88-cover.jpg)
 
 V88 is the chosen project brand, not a claim of eighty-eight prior releases. The current software prototype is version 0.1.0.
