@@ -1,0 +1,232 @@
+{
+  "schema_version": "1.0",
+  "case_id": "macro-fixture",
+  "project": "Evolutionary macro-management",
+  "branch": "macro_management",
+  "input_sha256": "7c160c87a3f9c5b41d3237717afdb7813be1fdf506c6f9e7ede3f59efdb68f9a",
+  "data_kind": "synthetic_fixture",
+  "question": "Does a fictional resource-allocation rule improve synthetic operational throughput?",
+  "as_of": "2026-12-01",
+  "publication_cutoff": "2026-12-01",
+  "permissions": {
+    "inspect_fixture": true,
+    "network": false,
+    "external_write": false
+  },
+  "budget": {
+    "max_sources": 5,
+    "followup_rounds": 2
+  },
+  "roles": {
+    "evidence_scout": {
+      "role": "evidence_scout",
+      "adapter": "synthetic-fixture-v1",
+      "status": "finished",
+      "rounds": [
+        {
+          "round": 0,
+          "inspected": [
+            "baseline",
+            "gain",
+            "counter"
+          ],
+          "unresolved_hard_requirements": [
+            "throughput_gain"
+          ]
+        }
+      ],
+      "sources": {
+        "baseline": {
+          "source_id": "baseline",
+          "citation": "fixture://baseline",
+          "source_sha256": "0b2dabb031974d8d1942b1c371e4cf8b451f9a24e818b9d51b6eb290868b3892",
+          "body_sha256": "88d0e8add7bc1769403f8c7c1613fda9f61688e08c474ab32b191d98e2c057a3",
+          "authority": "primary",
+          "published_at": "2026-01-01",
+          "effective_from": "2026-01-01",
+          "effective_until": null,
+          "observed_at": "2026-12-01",
+          "temporal_verified": true,
+          "supersedes": [],
+          "source_kind": "synthetic_fixture",
+          "annotations": [
+            {
+              "requirement": "allocation_control",
+              "relation": "supports",
+              "excerpt": "The synthetic policies share input workload and fixed resource limits.",
+              "excerpt_match": true
+            }
+          ]
+        },
+        "gain": {
+          "source_id": "gain",
+          "citation": "fixture://gain",
+          "source_sha256": "846540dbda04960bb8e6e7e3edf66a4f559d14adb9233573414671f70f4e7f9c",
+          "body_sha256": "3388264742df972ce095c6ef9f61fbeee32de42826e5a959788dd8bb712bac39",
+          "authority": "primary",
+          "published_at": "2026-01-01",
+          "effective_from": "2026-01-01",
+          "effective_until": null,
+          "observed_at": "2026-12-01",
+          "temporal_verified": true,
+          "supersedes": [],
+          "source_kind": "synthetic_fixture",
+          "annotations": [
+            {
+              "requirement": "throughput_gain",
+              "relation": "supports",
+              "excerpt": "A fictional summary reports increased throughput for the adaptive rule.",
+              "excerpt_match": true
+            }
+          ]
+        },
+        "counter": {
+          "source_id": "counter",
+          "citation": "fixture://counter",
+          "source_sha256": "6210dea1f2c14433925c6306fddc9bca1bc24d154e860edbd1a009c4766d7e60",
+          "body_sha256": "b29dcc001426a13480b28a51b910df4e8a05972564eb7331167d1454b3d404b5",
+          "authority": "primary",
+          "published_at": "2026-01-01",
+          "effective_from": "2026-01-01",
+          "effective_until": null,
+          "observed_at": "2026-12-01",
+          "temporal_verified": true,
+          "supersedes": [],
+          "source_kind": "synthetic_fixture",
+          "annotations": [
+            {
+              "requirement": "throughput_gain",
+              "relation": "contradicts",
+              "excerpt": "A fictional matched reanalysis reports no throughput gain.",
+              "excerpt_match": true
+            }
+          ]
+        }
+      },
+      "network_calls": 0
+    },
+    "experiment_designer": {
+      "role": "experiment_designer",
+      "status": "proposed_not_executed",
+      "hypotheses": [
+        {
+          "id": "H1",
+          "statement": "Adaptive resource allocation improves synthetic throughput.",
+          "prediction": "Matched workload yields a higher completed-unit rate.",
+          "falsifier": "No improvement on held-out workload."
+        },
+        {
+          "id": "H0",
+          "statement": "A simpler baseline performs equally well.",
+          "prediction": "Throughput gains disappear under matched budgets.",
+          "falsifier": "A replicated gain under identical budgets."
+        }
+      ],
+      "design": {
+        "objective": "Compare the supplied competing explanations under matched synthetic conditions.",
+        "baseline": "Fixed resource allocation",
+        "treatment": "Adaptive fictional allocation",
+        "metric": "Paired completed units per fixed resource budget",
+        "budget": "Same fixed synthetic trial budget and observation interface.",
+        "held_out": "Reserve a disjoint seed or scenario set before development.",
+        "failure_rule": "Report treatment losses and uncertainty; do not promote on isolated wins.",
+        "limitations": "Synthetic fixtures only; no external truth or causal claim.",
+        "matched_conditions": true
+      },
+      "actual_results": null,
+      "promotion_allowed": false
+    },
+    "evidence_auditor": {
+      "role": "evidence_auditor",
+      "status": "insufficient_fixture_evidence",
+      "contract_issues": [],
+      "requirements": {
+        "allocation_control": {
+          "claim": "The fixture documents a fair baseline.",
+          "hard": true,
+          "state": "supported_by_fixture",
+          "support": [
+            {
+              "source_id": "baseline",
+              "citation": "fixture://baseline",
+              "excerpt": "The synthetic policies share input workload and fixed resource limits."
+            }
+          ],
+          "contradictions": [],
+          "rejected": []
+        },
+        "throughput_gain": {
+          "claim": "The fixture supports an operational throughput gain.",
+          "hard": true,
+          "state": "contested",
+          "support": [
+            {
+              "source_id": "gain",
+              "citation": "fixture://gain",
+              "excerpt": "A fictional summary reports increased throughput for the adaptive rule."
+            }
+          ],
+          "contradictions": [
+            {
+              "source_id": "counter",
+              "citation": "fixture://counter",
+              "excerpt": "A fictional matched reanalysis reports no throughput gain."
+            }
+          ],
+          "rejected": []
+        }
+      },
+      "unresolved_hard_requirements": [
+        "throughput_gain"
+      ],
+      "experiment_executed": false,
+      "publication_ready": false,
+      "scope_warning": "Checks exact supplied excerpts and metadata, not semantic truth or external reproducibility."
+    }
+  },
+  "completion": "insufficient_fixture_evidence",
+  "next_research": {
+    "branch": "macro_management",
+    "profile": {
+      "name": "Evolutionary macro-management",
+      "focus": "Organizations, markets, operations and strategic adaptation",
+      "backlog": [
+        "Identify measurable organizational outcomes",
+        "Compare against counterfactual baselines",
+        "Investigate confounding and external validity"
+      ],
+      "cross_domain_questions": [
+        "Can a bounded adaptive decision benchmark expose trade-offs in organization-level resource allocation?"
+      ]
+    },
+    "alternate_hypothesis_ids": [
+      "H1",
+      "H0"
+    ],
+    "proposals": [
+      {
+        "kind": "evidence_gap",
+        "requirement": "throughput_gain",
+        "reason": "contested",
+        "action": "Inspect a new eligible source or clarify unresolved contradiction."
+      },
+      {
+        "kind": "experiment",
+        "requirement": null,
+        "reason": "proposed_not_executed",
+        "action": "Execute matched baseline and treatment on held-out conditions only after authorization."
+      },
+      {
+        "kind": "cross_domain_question",
+        "requirement": null,
+        "reason": "proposed_not_executed",
+        "action": "Can a bounded adaptive decision benchmark expose trade-offs in organization-level resource allocation?"
+      }
+    ],
+    "scheduled": false,
+    "automatic_external_write": false
+  },
+  "live_retrieval": false,
+  "model_inference": false,
+  "external_writes": false
+}

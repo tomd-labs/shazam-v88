@@ -1,0 +1,378 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SHAZAM V88 synthetic case contract",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "data_kind",
+    "case_id",
+    "project",
+    "branch",
+    "question",
+    "as_of",
+    "publication_cutoff",
+    "permissions",
+    "budget",
+    "requirements",
+    "sources",
+    "initial_source_ids",
+    "hypotheses",
+    "experiment"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "data_kind": {
+      "const": "synthetic_fixture"
+    },
+    "case_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "project": {
+      "type": "string",
+      "minLength": 1
+    },
+    "branch": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_-]{1,63}$"
+    },
+    "question": {
+      "type": "string",
+      "minLength": 1
+    },
+    "as_of": {
+      "type": "string",
+      "format": "date"
+    },
+    "publication_cutoff": {
+      "type": "string",
+      "format": "date"
+    },
+    "permissions": {
+      "type": "object",
+      "required": [
+        "inspect_fixture",
+        "network",
+        "external_write"
+      ],
+      "properties": {
+        "inspect_fixture": {
+          "type": "boolean"
+        },
+        "network": {
+          "const": false
+        },
+        "external_write": {
+          "const": false
+        }
+      }
+    },
+    "budget": {
+      "type": "object",
+      "required": [
+        "max_sources",
+        "followup_rounds"
+      ],
+      "properties": {
+        "max_sources": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 50
+        },
+        "followup_rounds": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        }
+      }
+    },
+    "requirements": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "claim",
+          "minimum_authority",
+          "time_sensitive",
+          "hard"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "claim": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minimum_authority": {
+            "enum": [
+              "primary",
+              "secondary",
+              "unverified"
+            ]
+          },
+          "time_sensitive": {
+            "type": "boolean"
+          },
+          "hard": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "citation",
+          "body",
+          "authority",
+          "published_at",
+          "effective_from",
+          "effective_until",
+          "observed_at",
+          "temporal_verified",
+          "supersedes",
+          "annotations"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "citation": {
+            "type": "string",
+            "pattern": "^fixture://"
+          },
+          "body": {
+            "type": "string",
+            "minLength": 1
+          },
+          "authority": {
+            "enum": [
+              "primary",
+              "secondary",
+              "unverified"
+            ]
+          },
+          "published_at": {
+            "type": "string",
+            "format": "date"
+          },
+          "effective_from": {
+            "type": "string",
+            "format": "date"
+          },
+          "effective_until": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date"
+          },
+          "observed_at": {
+            "type": "string",
+            "format": "date"
+          },
+          "temporal_verified": {
+            "type": "boolean"
+          },
+          "supersedes": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "string"
+            }
+          },
+          "annotations": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "requirement",
+                "relation",
+                "excerpt"
+              ],
+              "properties": {
+                "requirement": {
+                  "type": "string"
+                },
+                "relation": {
+                  "enum": [
+                    "supports",
+                    "contradicts"
+                  ]
+                },
+                "excerpt": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "initial_source_ids": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string"
+      }
+    },
+    "hypotheses": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "statement",
+          "prediction",
+          "falsifier"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "statement": {
+            "type": "string",
+            "minLength": 1
+          },
+          "prediction": {
+            "type": "string",
+            "minLength": 1
+          },
+          "falsifier": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "experiment": {
+      "type": "object",
+      "required": [
+        "objective",
+        "baseline",
+        "treatment",
+        "metric",
+        "budget",
+        "held_out",
+        "failure_rule",
+        "limitations",
+        "matched_conditions"
+      ],
+      "properties": {
+        "objective": {
+          "type": "string",
+          "minLength": 1
+        },
+        "baseline": {
+          "type": "string",
+          "minLength": 1
+        },
+        "treatment": {
+          "type": "string",
+          "minLength": 1
+        },
+        "metric": {
+          "type": "string",
+          "minLength": 1
+        },
+        "budget": {
+          "type": "string",
+          "minLength": 1
+        },
+        "held_out": {
+          "type": "string",
+          "minLength": 1
+        },
+        "failure_rule": {
+          "type": "string",
+          "minLength": 1
+        },
+        "limitations": {
+          "type": "string",
+          "minLength": 1
+        },
+        "matched_conditions": {
+          "const": true
+        }
+      }
+    },
+    "branch_profile": {
+      "type": "object",
+      "required": [
+        "name",
+        "focus",
+        "backlog",
+        "cross_domain_questions"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "focus": {
+          "type": "string",
+          "minLength": 1
+        },
+        "backlog": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 20,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "cross_domain_questions": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 20,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "branch": {
+            "enum": [
+              "beyond71",
+              "evolution_performance",
+              "macro_management"
+            ]
+          }
+        }
+      },
+      "then": {
+        "not": {
+          "required": [
+            "branch_profile"
+          ]
+        }
+      },
+      "else": {
+        "required": [
+          "branch_profile"
+        ]
+      }
+    }
+  ]
+}

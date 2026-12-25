@@ -1,0 +1,124 @@
+{
+  "schema_version": "1.0",
+  "data_kind": "synthetic_fixture",
+  "case_id": "macro-fixture",
+  "project": "Evolutionary macro-management",
+  "branch": "macro_management",
+  "question": "Does a fictional resource-allocation rule improve synthetic operational throughput?",
+  "as_of": "2026-12-01",
+  "publication_cutoff": "2026-12-01",
+  "permissions": {
+    "inspect_fixture": true,
+    "network": false,
+    "external_write": false
+  },
+  "budget": {
+    "max_sources": 5,
+    "followup_rounds": 2
+  },
+  "requirements": [
+    {
+      "id": "allocation_control",
+      "claim": "The fixture documents a fair baseline.",
+      "minimum_authority": "primary",
+      "time_sensitive": true,
+      "hard": true
+    },
+    {
+      "id": "throughput_gain",
+      "claim": "The fixture supports an operational throughput gain.",
+      "minimum_authority": "primary",
+      "time_sensitive": true,
+      "hard": true
+    }
+  ],
+  "sources": [
+    {
+      "id": "baseline",
+      "citation": "fixture://baseline",
+      "authority": "primary",
+      "body": "The synthetic policies share input workload and fixed resource limits.",
+      "published_at": "2026-01-01",
+      "effective_from": "2026-01-01",
+      "effective_until": null,
+      "observed_at": "2026-12-01",
+      "temporal_verified": true,
+      "supersedes": [],
+      "annotations": [
+        {
+          "requirement": "allocation_control",
+          "relation": "supports",
+          "excerpt": "The synthetic policies share input workload and fixed resource limits."
+        }
+      ]
+    },
+    {
+      "id": "gain",
+      "citation": "fixture://gain",
+      "authority": "primary",
+      "body": "A fictional summary reports increased throughput for the adaptive rule.",
+      "published_at": "2026-01-01",
+      "effective_from": "2026-01-01",
+      "effective_until": null,
+      "observed_at": "2026-12-01",
+      "temporal_verified": true,
+      "supersedes": [],
+      "annotations": [
+        {
+          "requirement": "throughput_gain",
+          "relation": "supports",
+          "excerpt": "A fictional summary reports increased throughput for the adaptive rule."
+        }
+      ]
+    },
+    {
+      "id": "counter",
+      "citation": "fixture://counter",
+      "authority": "primary",
+      "body": "A fictional matched reanalysis reports no throughput gain.",
+      "published_at": "2026-01-01",
+      "effective_from": "2026-01-01",
+      "effective_until": null,
+      "observed_at": "2026-12-01",
+      "temporal_verified": true,
+      "supersedes": [],
+      "annotations": [
+        {
+          "requirement": "throughput_gain",
+          "relation": "contradicts",
+          "excerpt": "A fictional matched reanalysis reports no throughput gain."
+        }
+      ]
+    }
+  ],
+  "initial_source_ids": [
+    "baseline",
+    "gain",
+    "counter"
+  ],
+  "hypotheses": [
+    {
+      "id": "H1",
+      "statement": "Adaptive resource allocation improves synthetic throughput.",
+      "prediction": "Matched workload yields a higher completed-unit rate.",
+      "falsifier": "No improvement on held-out workload."
+    },
+    {
+      "id": "H0",
+      "statement": "A simpler baseline performs equally well.",
+      "prediction": "Throughput gains disappear under matched budgets.",
+      "falsifier": "A replicated gain under identical budgets."
+    }
+  ],
+  "experiment": {
+    "objective": "Compare the supplied competing explanations under matched synthetic conditions.",
+    "baseline": "Fixed resource allocation",
+    "treatment": "Adaptive fictional allocation",
+    "metric": "Paired completed units per fixed resource budget",
+    "budget": "Same fixed synthetic trial budget and observation interface.",
+    "held_out": "Reserve a disjoint seed or scenario set before development.",
+    "failure_rule": "Report treatment losses and uncertainty; do not promote on isolated wins.",
+    "limitations": "Synthetic fixtures only; no external truth or causal claim.",
+    "matched_conditions": true
+  }
+}

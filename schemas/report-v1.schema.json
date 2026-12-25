@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SHAZAM V88 local research report",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "case_id",
+    "project",
+    "branch",
+    "input_sha256",
+    "data_kind",
+    "roles",
+    "completion",
+    "next_research",
+    "live_retrieval",
+    "model_inference",
+    "external_writes"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "case_id": {
+      "type": "string"
+    },
+    "project": {
+      "type": "string"
+    },
+    "branch": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_-]{1,63}$"
+    },
+    "input_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "data_kind": {
+      "const": "synthetic_fixture"
+    },
+    "roles": {
+      "type": "object",
+      "required": [
+        "evidence_scout",
+        "experiment_designer",
+        "evidence_auditor"
+      ]
+    },
+    "completion": {
+      "enum": [
+        "complete_fixture_coverage",
+        "insufficient_fixture_evidence",
+        "permission_blocked",
+        "audit_failed"
+      ]
+    },
+    "next_research": {
+      "type": "object",
+      "required": [
+        "branch",
+        "profile",
+        "alternate_hypothesis_ids",
+        "proposals",
+        "scheduled",
+        "automatic_external_write"
+      ]
+    },
+    "live_retrieval": {
+      "const": false
+    },
+    "model_inference": {
+      "const": false
+    },
+    "external_writes": {
+      "const": false
+    }
+  }
+}

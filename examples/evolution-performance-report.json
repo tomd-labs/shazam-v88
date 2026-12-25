@@ -1,0 +1,237 @@
+{
+  "schema_version": "1.0",
+  "case_id": "evolution-fixture",
+  "project": "Evolution Performance",
+  "branch": "evolution_performance",
+  "input_sha256": "afb863af4ed4734d970bd73fb8dcaadd3d90402a8c23b684f9b48128d54012b1",
+  "data_kind": "synthetic_fixture",
+  "question": "Can a fictional readiness score improve prediction of a synthetic next-session output?",
+  "as_of": "2026-12-01",
+  "publication_cutoff": "2026-12-01",
+  "permissions": {
+    "inspect_fixture": true,
+    "network": false,
+    "external_write": false
+  },
+  "budget": {
+    "max_sources": 5,
+    "followup_rounds": 2
+  },
+  "roles": {
+    "evidence_scout": {
+      "role": "evidence_scout",
+      "adapter": "synthetic-fixture-v1",
+      "status": "finished",
+      "rounds": [
+        {
+          "round": 0,
+          "inspected": [
+            "metric",
+            "validation-claim"
+          ],
+          "unresolved_hard_requirements": [
+            "heldout_validation"
+          ]
+        },
+        {
+          "round": 1,
+          "inspected": [
+            "validation-unknown"
+          ],
+          "unresolved_hard_requirements": [
+            "heldout_validation"
+          ]
+        }
+      ],
+      "sources": {
+        "metric": {
+          "source_id": "metric",
+          "citation": "fixture://metric",
+          "source_sha256": "8de371c4d325d21a8ab2aa869253e608f371ca1b21d78318eaecb3efab28c7e8",
+          "body_sha256": "7b3caaadb23b2da0530c62c05b42d003003d033ba950c50abe37b6085589420d",
+          "authority": "primary",
+          "published_at": "2026-01-01",
+          "effective_from": "2026-01-01",
+          "effective_until": null,
+          "observed_at": "2026-12-01",
+          "temporal_verified": true,
+          "supersedes": [],
+          "source_kind": "synthetic_fixture",
+          "annotations": [
+            {
+              "requirement": "metric_definition",
+              "relation": "supports",
+              "excerpt": "The fictional target is a normalized synthetic next-session output, not a clinical measure.",
+              "excerpt_match": true
+            }
+          ]
+        },
+        "validation-claim": {
+          "source_id": "validation-claim",
+          "citation": "fixture://validation-claim",
+          "source_sha256": "fce9fe31ebb298d36b214177fbb2e3b5e9a30c048680fc5ea70eb7ebed29bc26",
+          "body_sha256": "a27c4108f06140742a04b9be54507c3cec6c5f92617ab2f0351a14ed20d5ebf1",
+          "authority": "secondary",
+          "published_at": "2026-01-01",
+          "effective_from": "2026-01-01",
+          "effective_until": null,
+          "observed_at": "2026-12-01",
+          "temporal_verified": true,
+          "supersedes": [],
+          "source_kind": "synthetic_fixture",
+          "annotations": [
+            {
+              "requirement": "heldout_validation",
+              "relation": "supports",
+              "excerpt": "An illustrative note claims a held-out evaluation was completed.",
+              "excerpt_match": true
+            }
+          ]
+        },
+        "validation-unknown": {
+          "source_id": "validation-unknown",
+          "citation": "fixture://validation-unknown",
+          "source_sha256": "58ad6f80110ca56ebbdeb34ad1dfda8b78b8d19c5cbe51eeab2664af1cd9c87e",
+          "body_sha256": "893209e4177ad29516ef95608c888f5ce09e7532a7efb54d885d25071119c66f",
+          "authority": "primary",
+          "published_at": "2026-01-01",
+          "effective_from": "2026-01-01",
+          "effective_until": null,
+          "observed_at": "2026-12-01",
+          "temporal_verified": false,
+          "supersedes": [],
+          "source_kind": "synthetic_fixture",
+          "annotations": [
+            {
+              "requirement": "heldout_validation",
+              "relation": "supports",
+              "excerpt": "The fictional evaluation date has not been verified.",
+              "excerpt_match": true
+            }
+          ]
+        }
+      },
+      "network_calls": 0
+    },
+    "experiment_designer": {
+      "role": "experiment_designer",
+      "status": "proposed_not_executed",
+      "hypotheses": [
+        {
+          "id": "H1",
+          "statement": "Adding synthetic wearable summaries improves predictions.",
+          "prediction": "Held-out prediction error is lower.",
+          "falsifier": "No improvement versus the history-only baseline."
+        },
+        {
+          "id": "H0",
+          "statement": "History-only baseline is sufficient.",
+          "prediction": "Additional inputs do not lower held-out error.",
+          "falsifier": "Replicated lower error in a controlled synthetic study."
+        }
+      ],
+      "design": {
+        "objective": "Compare the supplied competing explanations under matched synthetic conditions.",
+        "baseline": "History-only synthetic model",
+        "treatment": "History plus synthetic wearable summaries",
+        "metric": "Held-out absolute prediction error",
+        "budget": "Same fixed synthetic trial budget and observation interface.",
+        "held_out": "Reserve a disjoint seed or scenario set before development.",
+        "failure_rule": "Report treatment losses and uncertainty; do not promote on isolated wins.",
+        "limitations": "Synthetic fixtures only; no external truth or causal claim.",
+        "matched_conditions": true
+      },
+      "actual_results": null,
+      "promotion_allowed": false
+    },
+    "evidence_auditor": {
+      "role": "evidence_auditor",
+      "status": "insufficient_fixture_evidence",
+      "contract_issues": [],
+      "requirements": {
+        "metric_definition": {
+          "claim": "A synthetic output metric has a documented definition.",
+          "hard": true,
+          "state": "supported_by_fixture",
+          "support": [
+            {
+              "source_id": "metric",
+              "citation": "fixture://metric",
+              "excerpt": "The fictional target is a normalized synthetic next-session output, not a clinical measure."
+            }
+          ],
+          "contradictions": [],
+          "rejected": []
+        },
+        "heldout_validation": {
+          "claim": "The fixture establishes held-out validation.",
+          "hard": true,
+          "state": "missing",
+          "support": [],
+          "contradictions": [],
+          "rejected": [
+            {
+              "source_id": "validation-claim",
+              "reason": "insufficient_authority"
+            },
+            {
+              "source_id": "validation-unknown",
+              "reason": "temporal_status_unverified"
+            }
+          ]
+        }
+      },
+      "unresolved_hard_requirements": [
+        "heldout_validation"
+      ],
+      "experiment_executed": false,
+      "publication_ready": false,
+      "scope_warning": "Checks exact supplied excerpts and metadata, not semantic truth or external reproducibility."
+    }
+  },
+  "completion": "insufficient_fixture_evidence",
+  "next_research": {
+    "branch": "evolution_performance",
+    "profile": {
+      "name": "Evolution Performance",
+      "focus": "Synthetic evaluation of wearable-derived readiness and training analytics",
+      "backlog": [
+        "Validate metric provenance and missingness",
+        "Compare baseline predictions on held-out data",
+        "Audit non-clinical limits and confounding"
+      ],
+      "cross_domain_questions": [
+        "Do uncertainty and missingness controls from synthetic decision research improve readiness-model evaluation?"
+      ]
+    },
+    "alternate_hypothesis_ids": [
+      "H1",
+      "H0"
+    ],
+    "proposals": [
+      {
+        "kind": "evidence_gap",
+        "requirement": "heldout_validation",
+        "reason": "missing",
+        "action": "Inspect a new eligible source or clarify unresolved contradiction."
+      },
+      {
+        "kind": "experiment",
+        "requirement": null,
+        "reason": "proposed_not_executed",
+        "action": "Execute matched baseline and treatment on held-out conditions only after authorization."
+      },
+      {
+        "kind": "cross_domain_question",
+        "requirement": null,
+        "reason": "proposed_not_executed",
+        "action": "Do uncertainty and missingness controls from synthetic decision research improve readiness-model evaluation?"
+      }
+    ],
+    "scheduled": false,
+    "automatic_external_write": false
+  },
+  "live_retrieval": false,
+  "model_inference": false,
+  "external_writes": false
+}

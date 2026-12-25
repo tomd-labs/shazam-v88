@@ -1,0 +1,4 @@
+[mcp_servers.shazam-v88]
+command = "python3"
+args = ["-m", "shazam_research.mcp_server"]
+cwd = "/absolute/path/to/shazam-v88"

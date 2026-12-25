@@ -1,0 +1,123 @@
+{
+  "schema_version": "1.0",
+  "data_kind": "synthetic_fixture",
+  "case_id": "evolution-fixture",
+  "project": "Evolution Performance",
+  "branch": "evolution_performance",
+  "question": "Can a fictional readiness score improve prediction of a synthetic next-session output?",
+  "as_of": "2026-12-01",
+  "publication_cutoff": "2026-12-01",
+  "permissions": {
+    "inspect_fixture": true,
+    "network": false,
+    "external_write": false
+  },
+  "budget": {
+    "max_sources": 5,
+    "followup_rounds": 2
+  },
+  "requirements": [
+    {
+      "id": "metric_definition",
+      "claim": "A synthetic output metric has a documented definition.",
+      "minimum_authority": "primary",
+      "time_sensitive": false,
+      "hard": true
+    },
+    {
+      "id": "heldout_validation",
+      "claim": "The fixture establishes held-out validation.",
+      "minimum_authority": "primary",
+      "time_sensitive": true,
+      "hard": true
+    }
+  ],
+  "sources": [
+    {
+      "id": "metric",
+      "citation": "fixture://metric",
+      "authority": "primary",
+      "body": "The fictional target is a normalized synthetic next-session output, not a clinical measure.",
+      "published_at": "2026-01-01",
+      "effective_from": "2026-01-01",
+      "effective_until": null,
+      "observed_at": "2026-12-01",
+      "temporal_verified": true,
+      "supersedes": [],
+      "annotations": [
+        {
+          "requirement": "metric_definition",
+          "relation": "supports",
+          "excerpt": "The fictional target is a normalized synthetic next-session output, not a clinical measure."
+        }
+      ]
+    },
+    {
+      "id": "validation-claim",
+      "citation": "fixture://validation-claim",
+      "authority": "secondary",
+      "body": "An illustrative note claims a held-out evaluation was completed.",
+      "published_at": "2026-01-01",
+      "effective_from": "2026-01-01",
+      "effective_until": null,
+      "observed_at": "2026-12-01",
+      "temporal_verified": true,
+      "supersedes": [],
+      "annotations": [
+        {
+          "requirement": "heldout_validation",
+          "relation": "supports",
+          "excerpt": "An illustrative note claims a held-out evaluation was completed."
+        }
+      ]
+    },
+    {
+      "id": "validation-unknown",
+      "citation": "fixture://validation-unknown",
+      "authority": "primary",
+      "body": "The fictional evaluation date has not been verified.",
+      "published_at": "2026-01-01",
+      "effective_from": "2026-01-01",
+      "effective_until": null,
+      "observed_at": "2026-12-01",
+      "temporal_verified": false,
+      "supersedes": [],
+      "annotations": [
+        {
+          "requirement": "heldout_validation",
+          "relation": "supports",
+          "excerpt": "The fictional evaluation date has not been verified."
+        }
+      ]
+    }
+  ],
+  "initial_source_ids": [
+    "metric",
+    "validation-claim"
+  ],
+  "hypotheses": [
+    {
+      "id": "H1",
+      "statement": "Adding synthetic wearable summaries improves predictions.",
+      "prediction": "Held-out prediction error is lower.",
+      "falsifier": "No improvement versus the history-only baseline."
+    },
+    {
+      "id": "H0",
+      "statement": "History-only baseline is sufficient.",
+      "prediction": "Additional inputs do not lower held-out error.",
+      "falsifier": "Replicated lower error in a controlled synthetic study."
+    }
+  ],
+  "experiment": {
+    "objective": "Compare the supplied competing explanations under matched synthetic conditions.",
+    "baseline": "History-only synthetic model",
+    "treatment": "History plus synthetic wearable summaries",
+    "metric": "Held-out absolute prediction error",
+    "budget": "Same fixed synthetic trial budget and observation interface.",
+    "held_out": "Reserve a disjoint seed or scenario set before development.",
+    "failure_rule": "Report treatment losses and uncertainty; do not promote on isolated wins.",
+    "limitations": "Synthetic fixtures only; no external truth or causal claim.",
+    "matched_conditions": true
+  }
+}

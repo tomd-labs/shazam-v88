@@ -1,0 +1,125 @@
+{
+  "schema_version": "1.0",
+  "data_kind": "synthetic_fixture",
+  "case_id": "beyond71-fixture",
+  "project": "Beyond71",
+  "branch": "beyond71",
+  "question": "Does clue-sensitive imagination improve a bounded synthetic decision policy?",
+  "as_of": "2026-12-01",
+  "publication_cutoff": "2026-12-01",
+  "permissions": {
+    "inspect_fixture": true,
+    "network": false,
+    "external_write": false
+  },
+  "budget": {
+    "max_sources": 5,
+    "followup_rounds": 2
+  },
+  "requirements": [
+    {
+      "id": "paired_design",
+      "claim": "The fixture describes a matched latent-world design.",
+      "minimum_authority": "primary",
+      "time_sensitive": true,
+      "hard": true
+    },
+    {
+      "id": "negative_control",
+      "claim": "The fixture includes an unreliable-cue control.",
+      "minimum_authority": "primary",
+      "time_sensitive": true,
+      "hard": true
+    }
+  ],
+  "sources": [
+    {
+      "id": "design",
+      "citation": "fixture://design",
+      "authority": "primary",
+      "body": "All fictional policies use the same generated world and action budget.",
+      "published_at": "2026-01-01",
+      "effective_from": "2026-01-01",
+      "effective_until": null,
+      "observed_at": "2026-12-01",
+      "temporal_verified": true,
+      "supersedes": [],
+      "annotations": [
+        {
+          "requirement": "paired_design",
+          "relation": "supports",
+          "excerpt": "All fictional policies use the same generated world and action budget."
+        }
+      ]
+    },
+    {
+      "id": "control-old",
+      "citation": "fixture://control-old",
+      "authority": "primary",
+      "body": "An earlier fictional protocol omitted a negative control.",
+      "published_at": "2026-01-01",
+      "effective_from": "2026-01-01",
+      "effective_until": "2026-07-01",
+      "observed_at": "2026-12-01",
+      "temporal_verified": true,
+      "supersedes": [],
+      "annotations": [
+        {
+          "requirement": "negative_control",
+          "relation": "contradicts",
+          "excerpt": "An earlier fictional protocol omitted a negative control."
+        }
+      ]
+    },
+    {
+      "id": "control-current",
+      "citation": "fixture://control-current",
+      "authority": "primary",
+      "body": "The fictional current protocol includes an unreliable-cue control.",
+      "published_at": "2026-06-30",
+      "effective_from": "2026-07-01",
+      "effective_until": null,
+      "observed_at": "2026-12-01",
+      "temporal_verified": true,
+      "supersedes": [
+        "control-old"
+      ],
+      "annotations": [
+        {
+          "requirement": "negative_control",
+          "relation": "supports",
+          "excerpt": "The fictional current protocol includes an unreliable-cue control."
+        }
+      ]
+    }
+  ],
+  "initial_source_ids": [
+    "design",
+    "control-old"
+  ],
+  "hypotheses": [
+    {
+      "id": "H1",
+      "statement": "Useful cues improve learning.",
+      "prediction": "Mean paired utility improves at high cue reliability.",
+      "falsifier": "No gain or a loss on held-out informative cues."
+    },
+    {
+      "id": "H0",
+      "statement": "Clue priors add no reliable benefit.",
+      "prediction": "Paired outcomes are similar or worse.",
+      "falsifier": "Consistent gains across independent informative controls."
+    }
+  ],
+  "experiment": {
+    "objective": "Compare the supplied competing explanations under matched synthetic conditions.",
+    "baseline": "Feedback-only decision rule",
+    "treatment": "Evidence-sensitive clue prior",
+    "metric": "Mean paired net utility and regret",
+    "budget": "Same fixed synthetic trial budget and observation interface.",
+    "held_out": "Reserve a disjoint seed or scenario set before development.",
+    "failure_rule": "Report treatment losses and uncertainty; do not promote on isolated wins.",
+    "limitations": "Synthetic fixtures only; no external truth or causal claim.",
+    "matched_conditions": true
+  }
+}

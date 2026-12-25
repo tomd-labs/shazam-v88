@@ -1,0 +1,231 @@
+{
+  "schema_version": "1.0",
+  "case_id": "beyond71-fixture",
+  "project": "Beyond71",
+  "branch": "beyond71",
+  "input_sha256": "0fcf56584cd7417a0f2a9449469e2c6c665610abf2dd1b40a59a9bdfaf76adcc",
+  "data_kind": "synthetic_fixture",
+  "question": "Does clue-sensitive imagination improve a bounded synthetic decision policy?",
+  "as_of": "2026-12-01",
+  "publication_cutoff": "2026-12-01",
+  "permissions": {
+    "inspect_fixture": true,
+    "network": false,
+    "external_write": false
+  },
+  "budget": {
+    "max_sources": 5,
+    "followup_rounds": 2
+  },
+  "roles": {
+    "evidence_scout": {
+      "role": "evidence_scout",
+      "adapter": "synthetic-fixture-v1",
+      "status": "finished",
+      "rounds": [
+        {
+          "round": 0,
+          "inspected": [
+            "design",
+            "control-old"
+          ],
+          "unresolved_hard_requirements": [
+            "negative_control"
+          ]
+        },
+        {
+          "round": 1,
+          "inspected": [
+            "control-current"
+          ],
+          "unresolved_hard_requirements": []
+        }
+      ],
+      "sources": {
+        "design": {
+          "source_id": "design",
+          "citation": "fixture://design",
+          "source_sha256": "a45ddc42bc585da0160ec46258a29c3fa07e539188b7c8b9e8b1e6ff7b197c07",
+          "body_sha256": "b98224288928785377a77d6a0da7e969cf9894c9145023c2d60c1e904dc705a4",
+          "authority": "primary",
+          "published_at": "2026-01-01",
+          "effective_from": "2026-01-01",
+          "effective_until": null,
+          "observed_at": "2026-12-01",
+          "temporal_verified": true,
+          "supersedes": [],
+          "source_kind": "synthetic_fixture",
+          "annotations": [
+            {
+              "requirement": "paired_design",
+              "relation": "supports",
+              "excerpt": "All fictional policies use the same generated world and action budget.",
+              "excerpt_match": true
+            }
+          ]
+        },
+        "control-old": {
+          "source_id": "control-old",
+          "citation": "fixture://control-old",
+          "source_sha256": "d570662480499fa9a9f683f9bc581cfcb31a0a53894aa35212aadb552336af08",
+          "body_sha256": "b82810c37e54402e663d603c3f4a806c113722829994d37257cd1e4c65b3c105",
+          "authority": "primary",
+          "published_at": "2026-01-01",
+          "effective_from": "2026-01-01",
+          "effective_until": "2026-07-01",
+          "observed_at": "2026-12-01",
+          "temporal_verified": true,
+          "supersedes": [],
+          "source_kind": "synthetic_fixture",
+          "annotations": [
+            {
+              "requirement": "negative_control",
+              "relation": "contradicts",
+              "excerpt": "An earlier fictional protocol omitted a negative control.",
+              "excerpt_match": true
+            }
+          ]
+        },
+        "control-current": {
+          "source_id": "control-current",
+          "citation": "fixture://control-current",
+          "source_sha256": "7e1794f41f93e8d8eef571c0e54d64bd8821f8b6983c08978e7ebe44e2aed51a",
+          "body_sha256": "416e78b24a1c1a93f2fd36c89cbc0ad0ab2e60e6bc8115e9cb5746e27dda3365",
+          "authority": "primary",
+          "published_at": "2026-06-30",
+          "effective_from": "2026-07-01",
+          "effective_until": null,
+          "observed_at": "2026-12-01",
+          "temporal_verified": true,
+          "supersedes": [
+            "control-old"
+          ],
+          "source_kind": "synthetic_fixture",
+          "annotations": [
+            {
+              "requirement": "negative_control",
+              "relation": "supports",
+              "excerpt": "The fictional current protocol includes an unreliable-cue control.",
+              "excerpt_match": true
+            }
+          ]
+        }
+      },
+      "network_calls": 0
+    },
+    "experiment_designer": {
+      "role": "experiment_designer",
+      "status": "proposed_not_executed",
+      "hypotheses": [
+        {
+          "id": "H1",
+          "statement": "Useful cues improve learning.",
+          "prediction": "Mean paired utility improves at high cue reliability.",
+          "falsifier": "No gain or a loss on held-out informative cues."
+        },
+        {
+          "id": "H0",
+          "statement": "Clue priors add no reliable benefit.",
+          "prediction": "Paired outcomes are similar or worse.",
+          "falsifier": "Consistent gains across independent informative controls."
+        }
+      ],
+      "design": {
+        "objective": "Compare the supplied competing explanations under matched synthetic conditions.",
+        "baseline": "Feedback-only decision rule",
+        "treatment": "Evidence-sensitive clue prior",
+        "metric": "Mean paired net utility and regret",
+        "budget": "Same fixed synthetic trial budget and observation interface.",
+        "held_out": "Reserve a disjoint seed or scenario set before development.",
+        "failure_rule": "Report treatment losses and uncertainty; do not promote on isolated wins.",
+        "limitations": "Synthetic fixtures only; no external truth or causal claim.",
+        "matched_conditions": true
+      },
+      "actual_results": null,
+      "promotion_allowed": false
+    },
+    "evidence_auditor": {
+      "role": "evidence_auditor",
+      "status": "complete_fixture_coverage",
+      "contract_issues": [],
+      "requirements": {
+        "paired_design": {
+          "claim": "The fixture describes a matched latent-world design.",
+          "hard": true,
+          "state": "supported_by_fixture",
+          "support": [
+            {
+              "source_id": "design",
+              "citation": "fixture://design",
+              "excerpt": "All fictional policies use the same generated world and action budget."
+            }
+          ],
+          "contradictions": [],
+          "rejected": []
+        },
+        "negative_control": {
+          "claim": "The fixture includes an unreliable-cue control.",
+          "hard": true,
+          "state": "supported_by_fixture",
+          "support": [
+            {
+              "source_id": "control-current",
+              "citation": "fixture://control-current",
+              "excerpt": "The fictional current protocol includes an unreliable-cue control."
+            }
+          ],
+          "contradictions": [],
+          "rejected": [
+            {
+              "source_id": "control-old",
+              "reason": "superseded"
+            }
+          ]
+        }
+      },
+      "unresolved_hard_requirements": [],
+      "experiment_executed": false,
+      "publication_ready": false,
+      "scope_warning": "Checks exact supplied excerpts and metadata, not semantic truth or external reproducibility."
+    }
+  },
+  "completion": "complete_fixture_coverage",
+  "next_research": {
+    "branch": "beyond71",
+    "profile": {
+      "name": "Beyond71",
+      "focus": "Synthetic decision learning, uncertainty, and compositional transfer",
+      "backlog": [
+        "Test paired held-out families",
+        "Check negative controls and cue reliability",
+        "Separate simulated feedback from hypotheses"
+      ],
+      "cross_domain_questions": [
+        "Can a decision policy calibrated in one synthetic domain transfer to organizational or wearable-related tasks under matched constraints?"
+      ]
+    },
+    "alternate_hypothesis_ids": [
+      "H1",
+      "H0"
+    ],
+    "proposals": [
+      {
+        "kind": "experiment",
+        "requirement": null,
+        "reason": "proposed_not_executed",
+        "action": "Execute matched baseline and treatment on held-out conditions only after authorization."
+      },
+      {
+        "kind": "cross_domain_question",
+        "requirement": null,
+        "reason": "proposed_not_executed",
+        "action": "Can a decision policy calibrated in one synthetic domain transfer to organizational or wearable-related tasks under matched constraints?"
+      }
+    ],
+    "scheduled": false,
+    "automatic_external_write": false
+  },
+  "live_retrieval": false,
+  "model_inference": false,
+  "external_writes": false
+}

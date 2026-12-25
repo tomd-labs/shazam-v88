@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "shazam-research"
+version = "0.1.0"
+description = "Evidence-first local research workflow with deterministic fixture adapters"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+shazam-research = "shazam_research.__main__:main"
+shazam-research-mcp = "shazam_research.mcp_server:main"
+
+[tool.setuptools.packages.find]
+include = ["shazam_research*"]
